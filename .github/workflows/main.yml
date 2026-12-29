@@ -1,0 +1,29 @@
+name: Compilar FacuYT
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Compilar con Maven
+        run: mvn package
+
+      - name: Subir archivo JAR compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: FacuYT-JAR
+          path: target/FacuYT-1.0.jar
