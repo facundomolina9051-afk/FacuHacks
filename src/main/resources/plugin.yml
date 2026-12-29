@@ -1,0 +1,14 @@
+name: FacuYT
+version: '1.0'
+main: com.facumc.yt.FacuYT
+api-version: '1.21'
+commands:
+  cheating:
+    description: Activa o desactiva hacks troll para videos de YouTube
+    aliases: [cheat, yt]
+    usage: /cheating <jugador> <reach|combo|explosion|god|off>
+    permission: facuyt.admin
+permissions:
+  facuyt.admin:
+    description: Permite usar /cheating
+    default: op
